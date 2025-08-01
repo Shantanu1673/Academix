@@ -1,6 +1,6 @@
 package com.config;
 
-import com.AcademixApplication;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -15,12 +15,6 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig 
 {
-
-    private final AcademixApplication academixApplication;
-
-    SecurityConfig(AcademixApplication academixApplication) {
-        this.academixApplication = academixApplication;
-    }
 	@Bean
 	public InMemoryUserDetailsManager userDetailService(PasswordEncoder encoder)
 	{
@@ -39,6 +33,7 @@ public class SecurityConfig
 		return new BCryptPasswordEncoder();
 	}
 	
+	@Bean
 	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception
 	{
 		http
