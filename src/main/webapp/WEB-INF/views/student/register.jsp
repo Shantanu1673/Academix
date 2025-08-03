@@ -7,7 +7,7 @@
 <body>
     <h2>Student Registration</h2>
 
-    <form action="${pageContext.request.contextPath}/student/save" method="post" enctype="multipart/form-data">
+    <form action="${pageContext.request.contextPath}/save" method="post" enctype="multipart/form-data">
         <label>Name:</label><br>
         <input type="text" name="name" required><br><br>
 

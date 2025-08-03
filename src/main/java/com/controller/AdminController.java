@@ -56,7 +56,7 @@ public class AdminController
 	@GetMapping("/student/delete/{id}")
 	public String deleteStudent(@PathVariable("id")int id)
 	{
-		studentService.deleteStudentById(id);
+		studentService.deleteStudentById(id); 
 		return "redirect:/admin/students";
 	}
 	

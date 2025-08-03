@@ -9,7 +9,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -21,7 +20,7 @@ import com.service.StudentService;
 import jakarta.servlet.http.HttpServletRequest;
 
 @Controller
-@RequestMapping("/student")
+
 public class StudentController 
 {
 	@Autowired
@@ -29,14 +28,20 @@ public class StudentController
 	
 	@Autowired
 	private CourseService courseService;
-
-	@RequestMapping("/")
-	public String redirectToRegister() {
-	    return "redirect:/student/register";
-	}
-
 	
-	@GetMapping("/register")
+	@GetMapping("/")
+    public String home() 
+	{
+        return "home";
+    }
+	
+	@GetMapping("/student/")
+	public String redirectToStudentHome()
+	{
+	    return "redirect:/student/courses";
+	}
+	
+	@GetMapping("/student/register")
 	public String showRegisterationForm(Model model)
 	{
 		model.addAttribute("student", new Student());

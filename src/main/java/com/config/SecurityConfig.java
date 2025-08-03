@@ -38,18 +38,24 @@ public class SecurityConfig
 	{
 		http
 			.authorizeHttpRequests( auth -> auth
-					.requestMatchers("/","/student/**","/uploads/**").permitAll()
+					.requestMatchers("/","/home","/login","/student/**","/uploads/**").permitAll()
 					.requestMatchers("/admin/**").hasRole("ADMIN")
 					.anyRequest().authenticated()
 					)
 			
 			.formLogin(form -> form
+					.loginPage("/login")
+					.loginProcessingUrl("/login")
+					.defaultSuccessUrl("/home", true)
 					.permitAll()					
 					)
+			
 			.logout(logout -> logout
-					.logoutSuccessUrl("/student/courses")
+					.logoutUrl("/logout")
+					.logoutSuccessUrl("/login?logout")
 					.permitAll()
 					)
+			
 			.csrf(csrf -> csrf.disable());
 		
 		return http.build();
